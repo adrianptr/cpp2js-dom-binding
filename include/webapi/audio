@@ -1,0 +1,124 @@
+// <webapi/audio> — WebAudio (part of <dom> with --target es6, D-147).
+#pragma once
+#include <webapi/web>
+
+namespace dom {
+
+extern "JS" {
+
+// Of <webapi/media>.
+class MediaStream;
+class MediaStreamTrack;
+class BaseAudioContext;
+class AudioContext;
+class OfflineAudioContext;
+class AudioNode;
+class AudioParam;
+class AudioDestinationNode;
+class AudioListener;
+class AudioBuffer;
+class AudioScheduledSourceNode;
+class AudioBufferSourceNode;
+class OscillatorNode;
+class PeriodicWave;
+class GainNode;
+class DelayNode;
+class BiquadFilterNode;
+class IIRFilterNode;
+class WaveShaperNode;
+class PannerNode;
+class StereoPannerNode;
+class ConvolverNode;
+class DynamicsCompressorNode;
+class AnalyserNode;
+class ChannelSplitterNode;
+class ChannelMergerNode;
+class ConstantSourceNode;
+class MediaElementAudioSourceNode;
+class MediaStreamAudioSourceNode;
+class MediaStreamAudioDestinationNode;
+class Worklet;
+class AudioWorklet;
+class AudioWorkletNode;
+
+}  // extern "JS"
+}  // namespace dom
+
+#include <webapi/classes/audio/AudioTimestamp.hpp>
+#include <webapi/classes/audio/BaseAudioContext.hpp>
+#include <webapi/classes/audio/AudioContext.hpp>
+#include <webapi/classes/audio/OfflineAudioContext.hpp>
+#include <webapi/classes/audio/AudioNode.hpp>
+#include <webapi/classes/audio/AudioParam.hpp>
+#include <webapi/classes/audio/AudioDestinationNode.hpp>
+#include <webapi/classes/audio/AudioListener.hpp>
+#include <webapi/classes/audio/AudioBuffer.hpp>
+#include <webapi/classes/audio/AudioScheduledSourceNode.hpp>
+#include <webapi/classes/audio/AudioBufferSourceNode.hpp>
+#include <webapi/classes/audio/OscillatorNode.hpp>
+#include <webapi/classes/audio/PeriodicWave.hpp>
+#include <webapi/classes/audio/GainNode.hpp>
+#include <webapi/classes/audio/DelayNode.hpp>
+#include <webapi/classes/audio/BiquadFilterNode.hpp>
+#include <webapi/classes/audio/IIRFilterNode.hpp>
+#include <webapi/classes/audio/WaveShaperNode.hpp>
+#include <webapi/classes/audio/PannerNode.hpp>
+#include <webapi/classes/audio/StereoPannerNode.hpp>
+#include <webapi/classes/audio/ConvolverNode.hpp>
+#include <webapi/classes/audio/DynamicsCompressorNode.hpp>
+#include <webapi/classes/audio/AnalyserNode.hpp>
+#include <webapi/classes/audio/ChannelSplitterNode.hpp>
+#include <webapi/classes/audio/ChannelMergerNode.hpp>
+#include <webapi/classes/audio/ConstantSourceNode.hpp>
+#include <webapi/classes/audio/MediaElementAudioSourceNode.hpp>
+#include <webapi/classes/audio/MediaStreamAudioSourceNode.hpp>
+#include <webapi/classes/audio/MediaStreamAudioDestinationNode.hpp>
+#include <webapi/classes/audio/Worklet.hpp>
+#include <webapi/classes/audio/AudioWorklet.hpp>
+#include <webapi/classes/audio/AudioWorkletNode.hpp>
+
+namespace dom {
+
+inline AudioWorklet *BaseAudioContext::audioWorklet() const { return __audioWorklet; }
+inline AudioDestinationNode *BaseAudioContext::destination() const { return __destination; }
+inline AudioListener *BaseAudioContext::listener() const { return __listener; }
+inline BaseAudioContext *AudioNode::context() const { return __context; }
+inline AudioParam *AudioListener::forwardX() const { return __forwardX; }
+inline AudioParam *AudioListener::forwardY() const { return __forwardY; }
+inline AudioParam *AudioListener::forwardZ() const { return __forwardZ; }
+inline AudioParam *AudioListener::positionX() const { return __positionX; }
+inline AudioParam *AudioListener::positionY() const { return __positionY; }
+inline AudioParam *AudioListener::positionZ() const { return __positionZ; }
+inline AudioParam *AudioListener::upX() const { return __upX; }
+inline AudioParam *AudioListener::upY() const { return __upY; }
+inline AudioParam *AudioListener::upZ() const { return __upZ; }
+inline AudioBuffer *AudioBufferSourceNode::buffer() const { return __buffer; }
+inline AudioParam *AudioBufferSourceNode::detune() const { return __detune; }
+inline AudioParam *AudioBufferSourceNode::playbackRate() const { return __playbackRate; }
+inline AudioParam *OscillatorNode::detune() const { return __detune; }
+inline AudioParam *OscillatorNode::frequency() const { return __frequency; }
+inline AudioParam *GainNode::gain() const { return __gain; }
+inline AudioParam *DelayNode::delayTime() const { return __delayTime; }
+inline AudioParam *BiquadFilterNode::Q() const { return __Q; }
+inline AudioParam *BiquadFilterNode::detune() const { return __detune; }
+inline AudioParam *BiquadFilterNode::frequency() const { return __frequency; }
+inline AudioParam *BiquadFilterNode::gain() const { return __gain; }
+inline AudioParam *PannerNode::orientationX() const { return __orientationX; }
+inline AudioParam *PannerNode::orientationY() const { return __orientationY; }
+inline AudioParam *PannerNode::orientationZ() const { return __orientationZ; }
+inline AudioParam *PannerNode::positionX() const { return __positionX; }
+inline AudioParam *PannerNode::positionY() const { return __positionY; }
+inline AudioParam *PannerNode::positionZ() const { return __positionZ; }
+inline AudioParam *StereoPannerNode::pan() const { return __pan; }
+inline AudioBuffer *ConvolverNode::buffer() const { return __buffer; }
+inline AudioParam *DynamicsCompressorNode::attack() const { return __attack; }
+inline AudioParam *DynamicsCompressorNode::knee() const { return __knee; }
+inline AudioParam *DynamicsCompressorNode::ratio() const { return __ratio; }
+inline AudioParam *DynamicsCompressorNode::release() const { return __release; }
+inline AudioParam *DynamicsCompressorNode::threshold() const { return __threshold; }
+inline AudioParam *ConstantSourceNode::offset() const { return __offset; }
+inline HTMLMediaElement *MediaElementAudioSourceNode::mediaElement() const { return __mediaElement; }
+inline MediaStream *MediaStreamAudioSourceNode::mediaStream() const { return __mediaStream; }
+inline MediaStream *MediaStreamAudioDestinationNode::stream() const { return __stream; }
+
+}  // namespace dom

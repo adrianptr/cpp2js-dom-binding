@@ -1,0 +1,102 @@
+// <webapi/media> — capture, recording and WebRTC (part of <dom> with --target es6, D-147).
+#pragma once
+#include <webapi/web>
+
+namespace dom {
+
+extern "JS" {
+
+class MediaDevices;
+class MediaDeviceInfo;
+class MediaStream;
+class MediaStreamTrack;
+class MediaRecorder;
+class BlobEvent;
+class RTCPeerConnection;
+class RTCSessionDescription;
+class RTCIceCandidate;
+class RTCDataChannel;
+class RTCRtpSender;
+class RTCRtpReceiver;
+class RTCRtpTransceiver;
+class RTCTrackEvent;
+class RTCPeerConnectionIceEvent;
+class RTCDataChannelEvent;
+class RTCDtlsTransport;
+class RTCIceTransport;
+class RTCSctpTransport;
+class RTCDTMFSender;
+class RTCStatsReport;
+
+}  // extern "JS"
+}  // namespace dom
+
+#include <webapi/classes/media/MediaTrackSupportedConstraints.hpp>
+#include <webapi/classes/media/MediaDeviceInfoJSON.hpp>
+#include <webapi/classes/media/DoubleRange.hpp>
+#include <webapi/classes/media/ULongRange.hpp>
+#include <webapi/classes/media/MediaTrackSettings.hpp>
+#include <webapi/classes/media/MediaTrackCapabilities.hpp>
+#include <webapi/classes/media/MediaTrackConstraints.hpp>
+#include <webapi/classes/media/RTCSessionDescriptionInit.hpp>
+#include <webapi/classes/media/RTCIceCandidateInit.hpp>
+#include <webapi/classes/media/RTCIceServer.hpp>
+#include <webapi/classes/media/RTCConfiguration.hpp>
+#include <webapi/classes/media/RTCRtpContributingSource.hpp>
+#include <webapi/classes/media/RTCRtpCodecParameters.hpp>
+#include <webapi/classes/media/RTCRtpHeaderExtensionParameters.hpp>
+#include <webapi/classes/media/RTCRtcpParameters.hpp>
+#include <webapi/classes/media/RTCRtpEncodingParameters.hpp>
+#include <webapi/classes/media/RTCRtpParameters.hpp>
+#include <webapi/classes/media/RTCRtpSendParameters.hpp>
+#include <webapi/classes/media/MediaDevices.hpp>
+#include <webapi/classes/media/MediaDeviceInfo.hpp>
+#include <webapi/classes/media/MediaStream.hpp>
+#include <webapi/classes/media/MediaStreamTrack.hpp>
+#include <webapi/classes/media/MediaRecorder.hpp>
+#include <webapi/classes/media/BlobEvent.hpp>
+#include <webapi/classes/media/RTCPeerConnection.hpp>
+#include <webapi/classes/media/RTCSessionDescription.hpp>
+#include <webapi/classes/media/RTCIceCandidate.hpp>
+#include <webapi/classes/media/RTCIceCandidatePair.hpp>
+#include <webapi/classes/media/RTCDataChannel.hpp>
+#include <webapi/classes/media/RTCRtpSender.hpp>
+#include <webapi/classes/media/RTCRtpReceiver.hpp>
+#include <webapi/classes/media/RTCRtpTransceiver.hpp>
+#include <webapi/classes/media/RTCTrackEvent.hpp>
+#include <webapi/classes/media/RTCPeerConnectionIceEvent.hpp>
+#include <webapi/classes/media/RTCDataChannelEvent.hpp>
+#include <webapi/classes/media/RTCDtlsTransport.hpp>
+#include <webapi/classes/media/RTCIceTransport.hpp>
+#include <webapi/classes/media/RTCSctpTransport.hpp>
+#include <webapi/classes/media/RTCDTMFSender.hpp>
+#include <webapi/classes/media/RTCStatsReport.hpp>
+
+namespace dom {
+
+inline MediaStream *MediaRecorder::stream() const { return __stream; }
+inline Blob *BlobEvent::data() const { return __data; }
+inline RTCSessionDescription *RTCPeerConnection::currentLocalDescription() const { return __currentLocalDescription; }
+inline RTCSessionDescription *RTCPeerConnection::currentRemoteDescription() const { return __currentRemoteDescription; }
+inline RTCSessionDescription *RTCPeerConnection::localDescription() const { return __localDescription; }
+inline RTCSessionDescription *RTCPeerConnection::pendingLocalDescription() const { return __pendingLocalDescription; }
+inline RTCSessionDescription *RTCPeerConnection::pendingRemoteDescription() const { return __pendingRemoteDescription; }
+inline RTCSessionDescription *RTCPeerConnection::remoteDescription() const { return __remoteDescription; }
+inline RTCSctpTransport *RTCPeerConnection::sctp() const { return __sctp; }
+inline RTCDTMFSender *RTCRtpSender::dtmf() const { return __dtmf; }
+inline MediaStreamTrack *RTCRtpSender::track() const { return __track; }
+inline RTCDtlsTransport *RTCRtpSender::transport() const { return __transport; }
+inline MediaStreamTrack *RTCRtpReceiver::track() const { return __track; }
+inline RTCDtlsTransport *RTCRtpReceiver::transport() const { return __transport; }
+inline RTCRtpReceiver *RTCRtpTransceiver::receiver() const { return __receiver; }
+inline RTCRtpSender *RTCRtpTransceiver::sender() const { return __sender; }
+inline RTCRtpReceiver *RTCTrackEvent::receiver() const { return __receiver; }
+inline js::Array<MediaStream *> RTCTrackEvent::streams() const { return __streams; }
+inline MediaStreamTrack *RTCTrackEvent::track() const { return __track; }
+inline RTCRtpTransceiver *RTCTrackEvent::transceiver() const { return __transceiver; }
+inline RTCIceCandidate *RTCPeerConnectionIceEvent::candidate() const { return __candidate; }
+inline RTCDataChannel *RTCDataChannelEvent::channel() const { return __channel; }
+inline RTCIceTransport *RTCDtlsTransport::iceTransport() const { return __iceTransport; }
+inline RTCDtlsTransport *RTCSctpTransport::transport() const { return __transport; }
+
+}  // namespace dom

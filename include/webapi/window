@@ -1,0 +1,86 @@
+// <webapi/window> — the window and the objects of the browser (part of <dom>): the interfaces IE11 has (D-146).
+#pragma once
+#include <webapi/core>
+
+namespace dom {
+
+extern "JS" {
+
+class IDBFactory;
+class Storage;
+class Location;
+class History;
+class Screen;
+class GeolocationCoordinates;
+class GeolocationPosition;
+class GeolocationPositionError;
+class Geolocation;
+class Navigator;
+class PerformanceEntry;
+class PerformanceTiming;
+class PerformanceNavigation;
+class Performance;
+class MediaQueryList;
+class Console;
+class Window;
+typedef js::Function<void(GeolocationPosition *)> PositionCallback;
+typedef js::Function<void(GeolocationPositionError *)> PositionErrorCallback;
+typedef js::Function<void(MediaQueryList *)> MediaQueryCallback;
+
+}  // extern "JS"
+}  // namespace dom
+
+#include <webapi/classes/window/Storage.hpp>
+#include <webapi/classes/window/Location.hpp>
+#include <webapi/classes/window/History.hpp>
+#include <webapi/classes/window/Screen.hpp>
+#include <webapi/classes/window/GeolocationCoordinates.hpp>
+#include <webapi/classes/window/GeolocationPosition.hpp>
+#include <webapi/classes/window/GeolocationPositionError.hpp>
+#include <webapi/classes/window/Geolocation.hpp>
+#include <webapi/classes/window/Navigator.hpp>
+#include <webapi/classes/window/PerformanceEntry.hpp>
+#include <webapi/classes/window/PerformanceTiming.hpp>
+#include <webapi/classes/window/PerformanceNavigation.hpp>
+#include <webapi/classes/window/Performance.hpp>
+#include <webapi/classes/window/MediaQueryList.hpp>
+#include <webapi/classes/window/Console.hpp>
+#include <webapi/classes/window/Window.hpp>
+
+namespace dom {
+extern "JS" {
+
+[[js::name("window")]] extern Window *__window;
+[[js::name("document")]] extern Document *__document;
+[[js::name("console")]] extern Console *__console;
+
+}  // extern "JS"
+
+// The global objects.
+inline Window *window() { return __window; }
+inline Document *document() { return __document; }
+inline Console *console() { return __console; }
+
+inline GeolocationCoordinates *GeolocationPosition::coords() const { return __coords; }
+inline Geolocation *Navigator::geolocation() const { return __geolocation; }
+inline PerformanceTiming *Performance::timing() const { return __timing; }
+inline PerformanceNavigation *Performance::navigation() const { return __navigation; }
+inline Document *Window::document() const { return __document; }
+inline Location *Window::location() const { return __location; }
+inline History *Window::history() const { return __history; }
+inline Navigator *Window::navigator() const { return __navigator; }
+inline Screen *Window::screen() const { return __screen; }
+inline Performance *Window::performance() const { return __performance; }
+inline Console *Window::console() const { return __console; }
+inline Storage *Window::localStorage() const { return __localStorage; }
+inline Storage *Window::sessionStorage() const { return __sessionStorage; }
+inline Window *Window::window() const { return __window; }
+inline Window *Window::self() const { return __self; }
+inline Window *Window::frames() const { return __frames; }
+inline Window *Window::parent() const { return __parent; }
+inline Window *Window::top() const { return __top; }
+inline Window *Window::opener() const { return __opener; }
+inline Element *Window::frameElement() const { return __frameElement; }
+inline IDBFactory *Window::indexedDB() const { return __indexedDB; }
+
+}  // namespace dom

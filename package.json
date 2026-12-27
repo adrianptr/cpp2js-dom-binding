@@ -1,0 +1,28 @@
+{
+  "name": "cpp2js-dom-binding",
+  "version": "0.0.0",
+  "description": "cpp2js binding package for the DOM of browsers.",
+  "keywords": [
+    "cpp2js",
+    "c++",
+    "bindings",
+    "dom"
+  ],
+  "license": "GPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adrianptr/cpp2js-dom-binding.git"
+  },
+  "homepage": "https://github.com/adrianptr/cpp2js-dom-binding#readme",
+  "bugs": {
+    "url": "https://github.com/adrianptr/cpp2js-dom-binding/issues"
+  },
+  "files": [
+    "include/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/Run.js"
+  }
+}

@@ -1,0 +1,200 @@
+// <webapi/core> — events, nodes and documents of the DOM (part of <dom>): the interfaces IE11 has (D-146).
+#pragma once
+#include <js>
+#include <string>
+#ifdef __CPP2JS_TARGET_ES6__
+#include <webapi/modern>
+#endif
+
+namespace dom {
+
+// `nodeType`.
+enum {
+  ELEMENT_NODE = 1, ATTRIBUTE_NODE = 2, TEXT_NODE = 3, CDATA_SECTION_NODE = 4, PROCESSING_INSTRUCTION_NODE = 7,
+  COMMENT_NODE = 8, DOCUMENT_NODE = 9, DOCUMENT_TYPE_NODE = 10, DOCUMENT_FRAGMENT_NODE = 11
+};
+// `Node::compareDocumentPosition`.
+enum {
+  DOCUMENT_POSITION_DISCONNECTED = 1, DOCUMENT_POSITION_PRECEDING = 2, DOCUMENT_POSITION_FOLLOWING = 4,
+  DOCUMENT_POSITION_CONTAINS = 8, DOCUMENT_POSITION_CONTAINED_BY = 16, DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC = 32
+};
+// `Event::eventPhase`.
+enum { CAPTURING_PHASE = 1, AT_TARGET = 2, BUBBLING_PHASE = 3 };
+// `Range::compareBoundaryPoints`.
+enum { START_TO_START = 0, START_TO_END = 1, END_TO_END = 2, END_TO_START = 3 };
+// `Document::createTreeWalker` and `createNodeIterator`.
+enum { SHOW_ALL = 0xFFFFFFFFu, SHOW_ELEMENT = 1, SHOW_TEXT = 4, SHOW_COMMENT = 128, SHOW_DOCUMENT = 256 };
+
+extern "JS" {
+
+class File;
+class EventTarget;
+class Event;
+class CSSStyleSheet;
+class UIEvent;
+class MouseEvent;
+class KeyboardEvent;
+class WheelEvent;
+class PointerEvent;
+class FocusEvent;
+class CompositionEvent;
+class DataTransfer;
+class DragEvent;
+class ClipboardEvent;
+class CustomEvent;
+class MessageEvent;
+class ProgressEvent;
+class ErrorEvent;
+class PopStateEvent;
+class HashChangeEvent;
+class StorageEvent;
+class PageTransitionEvent;
+class BeforeUnloadEvent;
+class CloseEvent;
+class AnimationEvent;
+class TransitionEvent;
+class Node;
+class CharacterData;
+class Text;
+class Comment;
+class CDATASection;
+class ProcessingInstruction;
+class Attr;
+class NamedNodeMap;
+class DOMTokenList;
+class ClientRect;
+class CSSStyleDeclaration;
+class Element;
+class HTMLElement;
+class DocumentType;
+class DocumentFragment;
+class DOMImplementation;
+class Document;
+class Range;
+class Selection;
+class TreeWalker;
+class NodeIterator;
+class MutationRecord;
+class MutationObserver;
+class DOMParser;
+class XMLSerializer;
+class Window;
+class Location;
+class Storage;
+
+typedef js::Function<void()> Callback;
+typedef js::Function<void(Event *)> EventHandler;
+typedef js::Function<void(js::Array<MutationRecord *>)> MutationCallback;
+
+}  // extern "JS"
+}  // namespace dom
+
+#include <webapi/classes/core/EventTarget.hpp>
+#include <webapi/classes/core/Event.hpp>
+#include <webapi/classes/core/UIEvent.hpp>
+#include <webapi/classes/core/MouseEvent.hpp>
+#include <webapi/classes/core/KeyboardEvent.hpp>
+#include <webapi/classes/core/WheelEvent.hpp>
+#include <webapi/classes/core/PointerEvent.hpp>
+#include <webapi/classes/core/FocusEvent.hpp>
+#include <webapi/classes/core/CompositionEvent.hpp>
+#include <webapi/classes/core/DataTransfer.hpp>
+#include <webapi/classes/core/DragEvent.hpp>
+#include <webapi/classes/core/ClipboardEvent.hpp>
+#include <webapi/classes/core/CustomEvent.hpp>
+#include <webapi/classes/core/MessageEvent.hpp>
+#include <webapi/classes/core/ProgressEvent.hpp>
+#include <webapi/classes/core/ErrorEvent.hpp>
+#include <webapi/classes/core/PopStateEvent.hpp>
+#include <webapi/classes/core/HashChangeEvent.hpp>
+#include <webapi/classes/core/StorageEvent.hpp>
+#include <webapi/classes/core/PageTransitionEvent.hpp>
+#include <webapi/classes/core/BeforeUnloadEvent.hpp>
+#include <webapi/classes/core/CloseEvent.hpp>
+#include <webapi/classes/core/AnimationEvent.hpp>
+#include <webapi/classes/core/TransitionEvent.hpp>
+#include <webapi/classes/core/Node.hpp>
+#include <webapi/classes/core/CharacterData.hpp>
+#include <webapi/classes/core/Text.hpp>
+#include <webapi/classes/core/Comment.hpp>
+#include <webapi/classes/core/CDATASection.hpp>
+#include <webapi/classes/core/ProcessingInstruction.hpp>
+#include <webapi/classes/core/Attr.hpp>
+#include <webapi/classes/core/NamedNodeMap.hpp>
+#include <webapi/classes/core/DOMTokenList.hpp>
+#include <webapi/classes/core/ClientRect.hpp>
+#include <webapi/classes/core/Element.hpp>
+#include <webapi/classes/core/HTMLElement.hpp>
+#include <webapi/classes/core/DocumentType.hpp>
+#include <webapi/classes/core/DocumentFragment.hpp>
+#include <webapi/classes/core/DOMImplementation.hpp>
+#include <webapi/classes/core/Document.hpp>
+#include <webapi/classes/core/Range.hpp>
+#include <webapi/classes/core/Selection.hpp>
+#include <webapi/classes/core/TreeWalker.hpp>
+#include <webapi/classes/core/NodeIterator.hpp>
+#include <webapi/classes/core/MutationRecord.hpp>
+#include <webapi/classes/core/MutationObserver.hpp>
+#include <webapi/classes/core/DOMParser.hpp>
+#include <webapi/classes/core/XMLSerializer.hpp>
+
+namespace dom {
+
+inline Node *Event::target() const { return __target; }
+inline Node *Event::currentTarget() const { return __currentTarget; }
+inline Window *UIEvent::view() const { return __view; }
+inline EventTarget *MouseEvent::relatedTarget() const { return __relatedTarget; }
+inline EventTarget *FocusEvent::relatedTarget() const { return __relatedTarget; }
+inline DataTransfer *DragEvent::dataTransfer() const { return __dataTransfer; }
+inline DataTransfer *ClipboardEvent::clipboardData() const { return __clipboardData; }
+inline Storage *StorageEvent::storageArea() const { return __storageArea; }
+inline Node *Node::parentNode() const { return __parentNode; }
+inline Node *Node::firstChild() const { return __firstChild; }
+inline Node *Node::lastChild() const { return __lastChild; }
+inline Node *Node::previousSibling() const { return __previousSibling; }
+inline Node *Node::nextSibling() const { return __nextSibling; }
+inline Element *Node::parentElement() const { return __parentElement; }
+inline js::Array<Node *> Node::childNodes() const { return __childNodes; }
+inline Document *Node::ownerDocument() const { return __ownerDocument; }
+inline Element *Attr::ownerElement() const { return __ownerElement; }
+inline NamedNodeMap *Element::attributes() const { return __attributes; }
+inline DOMTokenList *Element::classList() const { return __classList; }
+inline js::Array<Element *> Element::children() const { return __children; }
+inline Element *Element::firstElementChild() const { return __firstElementChild; }
+inline Element *Element::lastElementChild() const { return __lastElementChild; }
+inline Element *Element::previousElementSibling() const { return __previousElementSibling; }
+inline Element *Element::nextElementSibling() const { return __nextElementSibling; }
+inline CSSStyleDeclaration *Element::style() const { return __style; }
+inline Element *HTMLElement::offsetParent() const { return __offsetParent; }
+inline DocumentType *Document::doctype() const { return __doctype; }
+inline Element *Document::documentElement() const { return __documentElement; }
+inline Element *Document::head() const { return __head; }
+inline Element *Document::activeElement() const { return __activeElement; }
+inline Element *Document::body() const { return __body; }
+inline Window *Document::defaultView() const { return __defaultView; }
+inline Location *Document::location() const { return __location; }
+inline DOMImplementation *Document::implementation() const { return __implementation; }
+inline js::Array<Element *> Document::forms() const { return __forms; }
+inline js::Array<Element *> Document::images() const { return __images; }
+inline js::Array<Element *> Document::links() const { return __links; }
+inline js::Array<Element *> Document::anchors() const { return __anchors; }
+inline js::Array<Element *> Document::scripts() const { return __scripts; }
+inline js::Array<Element *> Document::embeds() const { return __embeds; }
+inline js::Array<Element *> Document::plugins() const { return __plugins; }
+inline Node *Range::startContainer() const { return __startContainer; }
+inline Node *Range::endContainer() const { return __endContainer; }
+inline Node *Range::commonAncestorContainer() const { return __commonAncestorContainer; }
+inline Node *Selection::anchorNode() const { return __anchorNode; }
+inline Node *Selection::focusNode() const { return __focusNode; }
+inline Node *TreeWalker::root() const { return __root; }
+inline Node *TreeWalker::currentNode() const { return __currentNode; }
+inline Node *NodeIterator::root() const { return __root; }
+inline Node *MutationRecord::target() const { return __target; }
+inline Node *MutationRecord::previousSibling() const { return __previousSibling; }
+inline Node *MutationRecord::nextSibling() const { return __nextSibling; }
+inline js::Array<Node *> MutationRecord::addedNodes() const { return __addedNodes; }
+inline js::Array<Node *> MutationRecord::removedNodes() const { return __removedNodes; }
+inline js::Array<CSSStyleSheet *> Document::styleSheets() const { return __styleSheets; }
+inline js::Array<File *> DataTransfer::files() const { return __files; }
+
+}  // namespace dom

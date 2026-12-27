@@ -1,0 +1,63 @@
+// <webapi/graphics> — canvas 2D, audio and video (part of <dom>): the interfaces IE11 has (D-146).
+#pragma once
+#include <webapi/core>
+#include <webapi/html>
+
+namespace dom {
+
+extern "JS" {
+
+class CanvasGradient;
+class CanvasPattern;
+class TextMetrics;
+class ImageData;
+class CanvasRenderingContext2D;
+class HTMLCanvasElement;
+class MediaError;
+class TimeRanges;
+class TextTrackCue;
+class TextTrack;
+class AudioTrack;
+class VideoTrack;
+class HTMLMediaElement;
+class HTMLAudioElement;
+class HTMLVideoElement;
+class Blob;
+typedef js::Function<void(Blob *)> BlobCallback;
+
+}  // extern "JS"
+}  // namespace dom
+
+#include <webapi/classes/graphics/CanvasGradient.hpp>
+#include <webapi/classes/graphics/CanvasPattern.hpp>
+#include <webapi/classes/graphics/TextMetrics.hpp>
+#include <webapi/classes/graphics/ImageData.hpp>
+#include <webapi/classes/graphics/CanvasRenderingContext2D.hpp>
+#include <webapi/classes/graphics/HTMLCanvasElement.hpp>
+#include <webapi/classes/graphics/MediaError.hpp>
+#include <webapi/classes/graphics/TimeRanges.hpp>
+#include <webapi/classes/graphics/TextTrackCue.hpp>
+#include <webapi/classes/graphics/TextTrack.hpp>
+#include <webapi/classes/graphics/AudioTrack.hpp>
+#include <webapi/classes/graphics/VideoTrack.hpp>
+#include <webapi/classes/graphics/HTMLMediaElement.hpp>
+#include <webapi/classes/graphics/HTMLAudioElement.hpp>
+#include <webapi/classes/graphics/HTMLVideoElement.hpp>
+#include <webapi/classes/graphics/Image.hpp>
+#include <webapi/classes/graphics/Audio.hpp>
+
+namespace dom {
+
+inline HTMLCanvasElement *CanvasRenderingContext2D::canvas() const { return __canvas; }
+inline TextTrack *TextTrackCue::track() const { return __track; }
+inline js::Array<TextTrackCue *> TextTrack::cues() const { return __cues; }
+inline js::Array<TextTrackCue *> TextTrack::activeCues() const { return __activeCues; }
+inline TimeRanges *HTMLMediaElement::buffered() const { return __buffered; }
+inline TimeRanges *HTMLMediaElement::played() const { return __played; }
+inline TimeRanges *HTMLMediaElement::seekable() const { return __seekable; }
+inline MediaError *HTMLMediaElement::error() const { return __error; }
+inline js::Array<AudioTrack *> HTMLMediaElement::audioTracks() const { return __audioTracks; }
+inline js::Array<VideoTrack *> HTMLMediaElement::videoTracks() const { return __videoTracks; }
+inline js::Array<TextTrack *> HTMLMediaElement::textTracks() const { return __textTracks; }
+
+}  // namespace dom

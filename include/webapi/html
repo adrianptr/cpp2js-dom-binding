@@ -1,0 +1,162 @@
+// <webapi/html> — the elements of HTML (part of <dom>): the interfaces IE11 has (D-146).
+#pragma once
+#include <webapi/core>
+
+namespace dom {
+
+extern "JS" {
+
+class File;
+class CSSStyleSheet;
+class TextTrack;
+class ValidityState;
+class HTMLAnchorElement;
+class HTMLAreaElement;
+class HTMLBaseElement;
+class HTMLBodyElement;
+class HTMLBRElement;
+class HTMLButtonElement;
+class HTMLDataListElement;
+class HTMLDListElement;
+class HTMLDivElement;
+class HTMLEmbedElement;
+class HTMLFieldSetElement;
+class HTMLFormElement;
+class HTMLHeadElement;
+class HTMLHeadingElement;
+class HTMLHRElement;
+class HTMLHtmlElement;
+class HTMLIFrameElement;
+class HTMLImageElement;
+class HTMLInputElement;
+class HTMLLabelElement;
+class HTMLLegendElement;
+class HTMLLIElement;
+class HTMLLinkElement;
+class HTMLMapElement;
+class HTMLMenuElement;
+class HTMLMetaElement;
+class HTMLModElement;
+class HTMLObjectElement;
+class HTMLOListElement;
+class HTMLOptGroupElement;
+class HTMLOptionElement;
+class HTMLParagraphElement;
+class HTMLParamElement;
+class HTMLPreElement;
+class HTMLProgressElement;
+class HTMLQuoteElement;
+class HTMLScriptElement;
+class HTMLSelectElement;
+class HTMLSourceElement;
+class HTMLSpanElement;
+class HTMLStyleElement;
+class HTMLTableCaptionElement;
+class HTMLTableCellElement;
+class HTMLTableColElement;
+class HTMLTableElement;
+class HTMLTableRowElement;
+class HTMLTableSectionElement;
+class HTMLTextAreaElement;
+class HTMLTitleElement;
+class HTMLTrackElement;
+class HTMLUListElement;
+class HTMLUnknownElement;
+
+}  // extern "JS"
+}  // namespace dom
+
+#include <webapi/classes/html/ValidityState.hpp>
+#include <webapi/classes/html/HTMLAnchorElement.hpp>
+#include <webapi/classes/html/HTMLAreaElement.hpp>
+#include <webapi/classes/html/HTMLBaseElement.hpp>
+#include <webapi/classes/html/HTMLBodyElement.hpp>
+#include <webapi/classes/html/HTMLBRElement.hpp>
+#include <webapi/classes/html/HTMLButtonElement.hpp>
+#include <webapi/classes/html/HTMLDataListElement.hpp>
+#include <webapi/classes/html/HTMLDListElement.hpp>
+#include <webapi/classes/html/HTMLDivElement.hpp>
+#include <webapi/classes/html/HTMLEmbedElement.hpp>
+#include <webapi/classes/html/HTMLFieldSetElement.hpp>
+#include <webapi/classes/html/HTMLFormElement.hpp>
+#include <webapi/classes/html/HTMLHeadElement.hpp>
+#include <webapi/classes/html/HTMLHeadingElement.hpp>
+#include <webapi/classes/html/HTMLHRElement.hpp>
+#include <webapi/classes/html/HTMLHtmlElement.hpp>
+#include <webapi/classes/html/HTMLIFrameElement.hpp>
+#include <webapi/classes/html/HTMLImageElement.hpp>
+#include <webapi/classes/html/HTMLInputElement.hpp>
+#include <webapi/classes/html/HTMLLabelElement.hpp>
+#include <webapi/classes/html/HTMLLegendElement.hpp>
+#include <webapi/classes/html/HTMLLIElement.hpp>
+#include <webapi/classes/html/HTMLLinkElement.hpp>
+#include <webapi/classes/html/HTMLMapElement.hpp>
+#include <webapi/classes/html/HTMLMenuElement.hpp>
+#include <webapi/classes/html/HTMLMetaElement.hpp>
+#include <webapi/classes/html/HTMLModElement.hpp>
+#include <webapi/classes/html/HTMLObjectElement.hpp>
+#include <webapi/classes/html/HTMLOListElement.hpp>
+#include <webapi/classes/html/HTMLOptGroupElement.hpp>
+#include <webapi/classes/html/HTMLOptionElement.hpp>
+#include <webapi/classes/html/HTMLParagraphElement.hpp>
+#include <webapi/classes/html/HTMLParamElement.hpp>
+#include <webapi/classes/html/HTMLPreElement.hpp>
+#include <webapi/classes/html/HTMLProgressElement.hpp>
+#include <webapi/classes/html/HTMLQuoteElement.hpp>
+#include <webapi/classes/html/HTMLScriptElement.hpp>
+#include <webapi/classes/html/HTMLSelectElement.hpp>
+#include <webapi/classes/html/HTMLSourceElement.hpp>
+#include <webapi/classes/html/HTMLSpanElement.hpp>
+#include <webapi/classes/html/HTMLStyleElement.hpp>
+#include <webapi/classes/html/HTMLTableCaptionElement.hpp>
+#include <webapi/classes/html/HTMLTableCellElement.hpp>
+#include <webapi/classes/html/HTMLTableColElement.hpp>
+#include <webapi/classes/html/HTMLTableElement.hpp>
+#include <webapi/classes/html/HTMLTableRowElement.hpp>
+#include <webapi/classes/html/HTMLTableSectionElement.hpp>
+#include <webapi/classes/html/HTMLTextAreaElement.hpp>
+#include <webapi/classes/html/HTMLTitleElement.hpp>
+#include <webapi/classes/html/HTMLTrackElement.hpp>
+#include <webapi/classes/html/HTMLUListElement.hpp>
+#include <webapi/classes/html/HTMLUnknownElement.hpp>
+
+namespace dom {
+
+inline HTMLFormElement *HTMLButtonElement::form() const { return __form; }
+inline ValidityState *HTMLButtonElement::validity() const { return __validity; }
+inline js::Array<HTMLOptionElement *> HTMLDataListElement::options() const { return __options; }
+inline HTMLFormElement *HTMLFieldSetElement::form() const { return __form; }
+inline js::Array<Element *> HTMLFieldSetElement::elements() const { return __elements; }
+inline ValidityState *HTMLFieldSetElement::validity() const { return __validity; }
+inline js::Array<Element *> HTMLFormElement::elements() const { return __elements; }
+inline DOMTokenList *HTMLIFrameElement::sandbox() const { return __sandbox; }
+inline Document *HTMLIFrameElement::contentDocument() const { return __contentDocument; }
+inline Window *HTMLIFrameElement::contentWindow() const { return __contentWindow; }
+inline Element *HTMLInputElement::list() const { return __list; }
+inline HTMLFormElement *HTMLInputElement::form() const { return __form; }
+inline ValidityState *HTMLInputElement::validity() const { return __validity; }
+inline HTMLFormElement *HTMLLabelElement::form() const { return __form; }
+inline HTMLFormElement *HTMLLegendElement::form() const { return __form; }
+inline js::Array<HTMLAreaElement *> HTMLMapElement::areas() const { return __areas; }
+inline Document *HTMLObjectElement::contentDocument() const { return __contentDocument; }
+inline HTMLFormElement *HTMLObjectElement::form() const { return __form; }
+inline ValidityState *HTMLObjectElement::validity() const { return __validity; }
+inline HTMLFormElement *HTMLOptionElement::form() const { return __form; }
+inline HTMLFormElement *HTMLSelectElement::form() const { return __form; }
+inline js::Array<HTMLOptionElement *> HTMLSelectElement::options() const { return __options; }
+inline ValidityState *HTMLSelectElement::validity() const { return __validity; }
+inline HTMLTableCaptionElement *HTMLTableElement::caption() const { return __caption; }
+inline HTMLTableSectionElement *HTMLTableElement::tHead() const { return __tHead; }
+inline HTMLTableSectionElement *HTMLTableElement::tFoot() const { return __tFoot; }
+inline js::Array<HTMLTableRowElement *> HTMLTableElement::rows() const { return __rows; }
+inline js::Array<HTMLTableSectionElement *> HTMLTableElement::tBodies() const { return __tBodies; }
+inline js::Array<HTMLTableCellElement *> HTMLTableRowElement::cells() const { return __cells; }
+inline js::Array<HTMLTableRowElement *> HTMLTableSectionElement::rows() const { return __rows; }
+inline HTMLFormElement *HTMLTextAreaElement::form() const { return __form; }
+inline ValidityState *HTMLTextAreaElement::validity() const { return __validity; }
+inline CSSStyleSheet *HTMLLinkElement::sheet() const { return __sheet; }
+inline CSSStyleSheet *HTMLStyleElement::sheet() const { return __sheet; }
+inline TextTrack *HTMLTrackElement::track() const { return __track; }
+inline js::Array<File *> HTMLInputElement::files() const { return __files; }
+
+}  // namespace dom

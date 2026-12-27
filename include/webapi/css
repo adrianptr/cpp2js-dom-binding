@@ -1,0 +1,66 @@
+// <webapi/css> — style declarations, style sheets and rules (part of <dom>): the interfaces IE11 has (D-146).
+#pragma once
+#include <webapi/core>
+
+namespace dom {
+
+// `CSSRule::type`.
+enum {
+  STYLE_RULE = 1, CHARSET_RULE = 2, IMPORT_RULE = 3, MEDIA_RULE = 4, FONT_FACE_RULE = 5, PAGE_RULE = 6,
+  KEYFRAMES_RULE = 7, KEYFRAME_RULE = 8, NAMESPACE_RULE = 10
+};
+
+extern "JS" {
+
+class CSSStyleDeclaration;
+class MediaList;
+class StyleSheet;
+class CSSStyleSheet;
+class CSSRule;
+class CSSStyleRule;
+class CSSImportRule;
+class CSSMediaRule;
+class CSSFontFaceRule;
+class CSSPageRule;
+class CSSKeyframesRule;
+class CSSKeyframeRule;
+class CSSNamespaceRule;
+
+}  // extern "JS"
+}  // namespace dom
+
+#include <webapi/classes/css/CSSStyleDeclaration.hpp>
+#include <webapi/classes/css/MediaList.hpp>
+#include <webapi/classes/css/StyleSheet.hpp>
+#include <webapi/classes/css/CSSStyleSheet.hpp>
+#include <webapi/classes/css/CSSRule.hpp>
+#include <webapi/classes/css/CSSStyleRule.hpp>
+#include <webapi/classes/css/CSSImportRule.hpp>
+#include <webapi/classes/css/CSSMediaRule.hpp>
+#include <webapi/classes/css/CSSFontFaceRule.hpp>
+#include <webapi/classes/css/CSSPageRule.hpp>
+#include <webapi/classes/css/CSSKeyframesRule.hpp>
+#include <webapi/classes/css/CSSKeyframeRule.hpp>
+#include <webapi/classes/css/CSSNamespaceRule.hpp>
+
+namespace dom {
+
+inline CSSRule *CSSStyleDeclaration::parentRule() const { return __parentRule; }
+inline Node *StyleSheet::ownerNode() const { return __ownerNode; }
+inline StyleSheet *StyleSheet::parentStyleSheet() const { return __parentStyleSheet; }
+inline MediaList *StyleSheet::media() const { return __media; }
+inline js::Array<CSSRule *> CSSStyleSheet::cssRules() const { return __cssRules; }
+inline CSSRule *CSSStyleSheet::ownerRule() const { return __ownerRule; }
+inline CSSRule *CSSRule::parentRule() const { return __parentRule; }
+inline CSSStyleSheet *CSSRule::parentStyleSheet() const { return __parentStyleSheet; }
+inline CSSStyleDeclaration *CSSStyleRule::style() const { return __style; }
+inline MediaList *CSSImportRule::media() const { return __media; }
+inline CSSStyleSheet *CSSImportRule::styleSheet() const { return __styleSheet; }
+inline MediaList *CSSMediaRule::media() const { return __media; }
+inline js::Array<CSSRule *> CSSMediaRule::cssRules() const { return __cssRules; }
+inline CSSStyleDeclaration *CSSFontFaceRule::style() const { return __style; }
+inline CSSStyleDeclaration *CSSPageRule::style() const { return __style; }
+inline js::Array<CSSRule *> CSSKeyframesRule::cssRules() const { return __cssRules; }
+inline CSSStyleDeclaration *CSSKeyframeRule::style() const { return __style; }
+
+}  // namespace dom

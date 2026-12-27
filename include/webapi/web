@@ -1,0 +1,207 @@
+// <webapi/web> — the DOM and the common APIs of ES2015+ browsers (part of <dom> with --target es6, D-147). The
+// members these browsers added to older interfaces are in the classes of those, in the other headers.
+#pragma once
+#include <webapi/core>
+#if !defined(__CPP2JS_TARGET_ES6__)
+#error "<webapi/web> needs --target es6"
+#endif
+
+namespace dom {
+
+extern "JS" {
+
+class Element;
+class HTMLElement;
+class DocumentFragment;
+class ShadowRoot;
+class Document;
+class Window;
+class Navigator;
+class Clipboard;
+class Permissions;
+class PermissionStatus;
+class StorageManager;
+class WakeLock;
+class WakeLockSentinel;
+class LockManager;
+class BatteryManager;
+class GamepadButton;
+class Gamepad;
+class HTMLDialogElement;
+class HTMLTemplateElement;
+class HTMLSlotElement;
+class HTMLDetailsElement;
+class HTMLMeterElement;
+class HTMLOutputElement;
+class HTMLTimeElement;
+class HTMLDataElement;
+class HTMLPictureElement;
+class HTMLImageElement;
+class HTMLInputElement;
+class HTMLFormElement;
+class HTMLMediaElement;
+class HTMLVideoElement;
+class HTMLCanvasElement;
+class CanvasRenderingContext2D;
+class Path2D;
+class ImageBitmap;
+class OffscreenCanvas;
+class WebGLRenderingContext;
+class WebGL2RenderingContext;
+class Animation;
+class Touch;
+class TouchEvent;
+class Headers;
+class Body;
+class Response;
+class Request;
+class AbortSignal;
+class AbortController;
+class URL;
+class URLSearchParams;
+class ReadableStream;
+class ReadableStreamDefaultReader;
+class EventSource;
+class BroadcastChannel;
+class TextEncoder;
+class TextDecoder;
+class Crypto;
+class SubtleCrypto;
+class CacheStorage;
+class Cache;
+class CustomElementRegistry;
+class IntersectionObserverEntry;
+class IntersectionObserver;
+class ResizeObserverEntry;
+class ResizeObserver;
+class PerformanceObserverEntryList;
+class PerformanceObserver;
+class ServiceWorkerContainer;
+class ServiceWorkerRegistration;
+class ServiceWorker;
+class Notification;
+class NotificationPermissions;
+class MediaDevices;
+
+}  // extern "JS"
+}  // namespace dom
+
+#include <webapi/classes/web/StorageEstimate.hpp>
+#include <webapi/classes/web/LockInfo.hpp>
+#include <webapi/classes/web/LockManagerSnapshot.hpp>
+#include <webapi/classes/web/CryptoKey.hpp>
+#include <webapi/classes/web/CryptoKeyPair.hpp>
+#include <webapi/classes/web/JsonWebKey.hpp>
+#include <webapi/classes/web/ShadowRoot.hpp>
+#include <webapi/classes/web/Clipboard.hpp>
+#include <webapi/classes/web/Permissions.hpp>
+#include <webapi/classes/web/PermissionStatus.hpp>
+#include <webapi/classes/web/StorageManager.hpp>
+#include <webapi/classes/web/WakeLock.hpp>
+#include <webapi/classes/web/WakeLockSentinel.hpp>
+#include <webapi/classes/web/LockManager.hpp>
+#include <webapi/classes/web/BatteryManager.hpp>
+#include <webapi/classes/web/GamepadButton.hpp>
+#include <webapi/classes/web/Gamepad.hpp>
+#include <webapi/classes/web/HTMLDialogElement.hpp>
+#include <webapi/classes/web/HTMLTemplateElement.hpp>
+#include <webapi/classes/web/HTMLSlotElement.hpp>
+#include <webapi/classes/web/HTMLDetailsElement.hpp>
+#include <webapi/classes/web/HTMLMeterElement.hpp>
+#include <webapi/classes/web/HTMLOutputElement.hpp>
+#include <webapi/classes/web/HTMLTimeElement.hpp>
+#include <webapi/classes/web/HTMLDataElement.hpp>
+#include <webapi/classes/web/HTMLPictureElement.hpp>
+#include <webapi/classes/web/Path2D.hpp>
+#include <webapi/classes/web/ImageBitmap.hpp>
+#include <webapi/classes/web/OffscreenCanvas.hpp>
+#include <webapi/classes/web/Animation.hpp>
+#include <webapi/classes/web/Touch.hpp>
+#include <webapi/classes/web/TouchEvent.hpp>
+#include <webapi/classes/web/Headers.hpp>
+#include <webapi/classes/web/Body.hpp>
+#include <webapi/classes/web/Response.hpp>
+#include <webapi/classes/web/Request.hpp>
+#include <webapi/classes/web/AbortSignal.hpp>
+#include <webapi/classes/web/AbortController.hpp>
+#include <webapi/classes/web/URL.hpp>
+#include <webapi/classes/web/URLSearchParams.hpp>
+#include <webapi/classes/web/ReadableStream.hpp>
+#include <webapi/classes/web/ReadableStreamDefaultReader.hpp>
+#include <webapi/classes/web/EventSource.hpp>
+#include <webapi/classes/web/BroadcastChannel.hpp>
+#include <webapi/classes/web/TextEncoder.hpp>
+#include <webapi/classes/web/TextDecoder.hpp>
+#include <webapi/classes/web/Crypto.hpp>
+#include <webapi/classes/web/SubtleCrypto.hpp>
+#include <webapi/classes/web/CacheStorage.hpp>
+#include <webapi/classes/web/Cache.hpp>
+#include <webapi/classes/web/CustomElementRegistry.hpp>
+#include <webapi/classes/web/IntersectionObserverEntry.hpp>
+#include <webapi/classes/web/IntersectionObserver.hpp>
+#include <webapi/classes/web/ResizeObserverEntry.hpp>
+#include <webapi/classes/web/ResizeObserver.hpp>
+#include <webapi/classes/web/PerformanceObserverEntryList.hpp>
+#include <webapi/classes/web/PerformanceObserver.hpp>
+#include <webapi/classes/web/ServiceWorkerContainer.hpp>
+#include <webapi/classes/web/ServiceWorkerRegistration.hpp>
+#include <webapi/classes/web/ServiceWorker.hpp>
+#include <webapi/classes/web/Notification.hpp>
+#include <webapi/classes/web/NotificationPermissions.hpp>
+
+namespace dom {
+extern "JS" {
+
+[[js::name("Notification")]] extern NotificationPermissions *__notifications;
+
+}  // extern "JS"
+
+inline NotificationPermissions *notifications() { return __notifications; }
+inline ShadowRoot *Element::shadowRoot() const { return __shadowRoot; }
+inline HTMLSlotElement *Element::assignedSlot() const { return __assignedSlot; }
+inline js::Array<Element *> DocumentFragment::children() const { return __children; }
+inline Element *DocumentFragment::firstElementChild() const { return __firstElementChild; }
+inline Element *DocumentFragment::lastElementChild() const { return __lastElementChild; }
+inline Element *ShadowRoot::host() const { return __host; }
+inline Element *ShadowRoot::activeElement() const { return __activeElement; }
+inline js::Array<Element *> Document::children() const { return __children; }
+inline Element *Document::firstElementChild() const { return __firstElementChild; }
+inline Element *Document::lastElementChild() const { return __lastElementChild; }
+inline Element *Document::scrollingElement() const { return __scrollingElement; }
+inline Element *Document::fullscreenElement() const { return __fullscreenElement; }
+inline Element *Document::pointerLockElement() const { return __pointerLockElement; }
+inline Crypto *Window::crypto() const { return __crypto; }
+inline CacheStorage *Window::caches() const { return __caches; }
+inline CustomElementRegistry *Window::customElements() const { return __customElements; }
+inline Clipboard *Navigator::clipboard() const { return __clipboard; }
+inline MediaDevices *Navigator::mediaDevices() const { return __mediaDevices; }
+inline ServiceWorkerContainer *Navigator::serviceWorker() const { return __serviceWorker; }
+inline Permissions *Navigator::permissions() const { return __permissions; }
+inline StorageManager *Navigator::storage() const { return __storage; }
+inline WakeLock *Navigator::wakeLock() const { return __wakeLock; }
+inline LockManager *Navigator::locks() const { return __locks; }
+inline js::Array<GamepadButton *> Gamepad::buttons() const { return __buttons; }
+inline DocumentFragment *HTMLTemplateElement::content() const { return __content; }
+inline EventTarget *Touch::target() const { return __target; }
+inline js::Array<Touch *> TouchEvent::touches() const { return __touches; }
+inline js::Array<Touch *> TouchEvent::targetTouches() const { return __targetTouches; }
+inline js::Array<Touch *> TouchEvent::changedTouches() const { return __changedTouches; }
+inline ReadableStream *Body::body() const { return __body; }
+inline Headers *Response::headers() const { return __headers; }
+inline Headers *Request::headers() const { return __headers; }
+inline AbortSignal *Request::signal() const { return __signal; }
+inline AbortSignal *AbortController::signal() const { return __signal; }
+inline URLSearchParams *URL::searchParams() const { return __searchParams; }
+inline SubtleCrypto *Crypto::subtle() const { return __subtle; }
+inline Element *IntersectionObserverEntry::target() const { return __target; }
+inline ClientRect *IntersectionObserverEntry::boundingClientRect() const { return __boundingClientRect; }
+inline ClientRect *IntersectionObserverEntry::intersectionRect() const { return __intersectionRect; }
+inline ClientRect *IntersectionObserverEntry::rootBounds() const { return __rootBounds; }
+inline Element *ResizeObserverEntry::target() const { return __target; }
+inline ClientRect *ResizeObserverEntry::contentRect() const { return __contentRect; }
+inline ServiceWorker *ServiceWorkerContainer::controller() const { return __controller; }
+inline ServiceWorker *ServiceWorkerRegistration::installing() const { return __installing; }
+inline ServiceWorker *ServiceWorkerRegistration::waiting() const { return __waiting; }
+inline ServiceWorker *ServiceWorkerRegistration::active() const { return __active; }
+
+}  // namespace dom

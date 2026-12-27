@@ -1,0 +1,98 @@
+// <webapi/io> — files, requests, sockets, workers, messages and IndexedDB (part of <dom>): the interfaces IE11 has (D-146).
+#pragma once
+#include <webapi/core>
+#include <webapi/html>
+
+namespace dom {
+
+extern "JS" {
+
+class Blob;
+class File;
+class FileReader;
+class FormData;
+class XMLHttpRequestUpload;
+class XMLHttpRequest;
+class WebSocket;
+class MessagePort;
+class MessageChannel;
+class Worker;
+class DedicatedWorkerGlobalScope;
+class IDBRequest;
+class IDBOpenDBRequest;
+class IDBVersionChangeEvent;
+class IDBFactory;
+class IDBDatabase;
+class IDBTransaction;
+class IDBObjectStore;
+class IDBIndex;
+class IDBCursor;
+class IDBCursorWithValue;
+class IDBKeyRange;
+typedef js::Function<void(MessageEvent *)> MessageHandler;
+typedef js::Function<void(IDBVersionChangeEvent *)> UpgradeHandler;
+
+}  // extern "JS"
+}  // namespace dom
+
+#include <webapi/classes/io/DOMException.hpp>
+#include <webapi/classes/io/Blob.hpp>
+#include <webapi/classes/io/File.hpp>
+#include <webapi/classes/io/FileReader.hpp>
+#include <webapi/classes/io/FormData.hpp>
+#include <webapi/classes/io/XMLHttpRequestUpload.hpp>
+#include <webapi/classes/io/XMLHttpRequest.hpp>
+#include <webapi/classes/io/WebSocket.hpp>
+#include <webapi/classes/io/MessagePort.hpp>
+#include <webapi/classes/io/MessageChannel.hpp>
+#include <webapi/classes/io/Worker.hpp>
+#include <webapi/classes/io/DedicatedWorkerGlobalScope.hpp>
+#include <webapi/classes/io/IDBRequest.hpp>
+#include <webapi/classes/io/IDBOpenDBRequest.hpp>
+#include <webapi/classes/io/IDBVersionChangeEvent.hpp>
+#include <webapi/classes/io/IDBFactory.hpp>
+#include <webapi/classes/io/IDBDatabase.hpp>
+#include <webapi/classes/io/IDBTransaction.hpp>
+#include <webapi/classes/io/IDBObjectStore.hpp>
+#include <webapi/classes/io/IDBIndex.hpp>
+#include <webapi/classes/io/IDBCursor.hpp>
+#include <webapi/classes/io/IDBCursorWithValue.hpp>
+#include <webapi/classes/io/IDBKeyRange.hpp>
+
+#ifndef __CPP2JS_TARGET_ES6__
+namespace dom {
+extern "JS" {
+
+// `URL.createObjectURL` and `revokeObjectURL`; with --target es6 they are static members of the class `URL`.
+namespace URL {
+std::string createObjectURL(Blob *blob);
+void revokeObjectURL(const char *url);
+}
+
+}  // extern "JS"
+}  // namespace dom
+#endif
+
+#include <webapi/classes/io/IDBKeyRangeFactory.hpp>
+
+namespace dom {
+extern "JS" {
+
+[[js::name("IDBKeyRange")]] extern IDBKeyRangeFactory *__keyRange;
+[[js::name("self")]] extern DedicatedWorkerGlobalScope *__workerScope;
+
+}  // extern "JS"
+
+inline DedicatedWorkerGlobalScope *workerScope() { return __workerScope; }
+inline IDBKeyRangeFactory *keyRange() { return __keyRange; }
+
+inline Document *XMLHttpRequest::responseXML() const { return __responseXML; }
+inline XMLHttpRequestUpload *XMLHttpRequest::upload() const { return __upload; }
+inline MessagePort *MessageChannel::port1() const { return __port1; }
+inline MessagePort *MessageChannel::port2() const { return __port2; }
+inline IDBTransaction *IDBRequest::transaction() const { return __transaction; }
+inline IDBDatabase *IDBTransaction::db() const { return __db; }
+inline IDBTransaction *IDBObjectStore::transaction() const { return __transaction; }
+inline IDBObjectStore *IDBIndex::objectStore() const { return __objectStore; }
+
+}  // namespace dom

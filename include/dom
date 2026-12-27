@@ -1,0 +1,24 @@
+// <dom> — the DOM of browsers, typed (D-025). Namespace dom::. Every class describes a JavaScript object
+// (D-138): a variable is a reference to it, and `x->name()` / `x->setName(v)` read and write its properties.
+// Every class is a js::Reference, with get, set, call, isNull, ... for what is not declared here;
+// an object converts to js::Value by itself, and `static_cast<C *>(value)` goes back.
+// It declares what IE11 has; with --target es6 also what newer browsers added (D-161).
+#pragma once
+#if !defined(__CPP2JS_PLATFORM_BROWSER__) && !defined(__CPP2JS_PLATFORM_MIXED__)
+#error "<dom> needs --platform browser or mixed"
+#endif
+#include <js>
+#include <string>
+#include <webapi/core>
+#include <webapi/html>
+#include <webapi/window>
+#include <webapi/css>
+#include <webapi/graphics>
+#include <webapi/io>
+#include <webapi/svg>
+#ifdef __CPP2JS_TARGET_ES6__
+#include <webapi/web>
+#include <webapi/webgl>
+#include <webapi/audio>
+#include <webapi/media>
+#endif

@@ -1,4 +1,4 @@
-# cpp2js-dom-binding — the DOM of browsers
+# cpp2js-dom-binding: the DOM of browsers
 
 `#include <dom>`, namespace `dom::` (`Document`, `Element`, `Event`, `Window`, `Storage`, `XMLHttpRequest`, ...).
 One library for every browser, which follows `--target`:
